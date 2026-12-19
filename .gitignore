@@ -71,3 +71,7 @@ build-iPhoneSimulator/
 
 # End of https://www.toptal.com/developers/gitignore/api/jekyll,ruby
 /.idea/
+
+# Local planning notes, not for version control
+/phase.md
+/pitch_deck.md
