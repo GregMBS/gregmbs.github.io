@@ -1,2 +1,3 @@
 [build]
+  command = "echo static site, nothing to build"
   publish = "."
