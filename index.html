@@ -4,217 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GMBS Consulting — Strategic Data Advisory</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --navy: #0f1e2e;
-    --navy2: #162436;
-    --teal: #1a7f8e;
-    --teal-light: #22a0b2;
-    --gold: #c8962a;
-    --light: #f4f6f8;
-    --mid: #8a9bb0;
-    --mid-dark: #5f7085;
-    --text: #1e2d3d;
-    --white: #ffffff;
-  }
-  html { scroll-behavior: smooth; }
-  body { font-family: 'Georgia', serif; color: var(--text); background: var(--white); }
-  a { color: var(--teal); text-decoration: none; }
-  a:hover { color: var(--teal-light); }
-
-  /* NAV */
-  nav {
-    background: var(--navy);
-    padding: 1.1rem 3rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky; top: 0; z-index: 100;
-  }
-  .nav-logo { color: var(--white); font-size: 1.1rem; letter-spacing: .08em; font-family: sans-serif; font-weight: 700; }
-  .nav-logo span { color: var(--gold); }
-  .nav-links { display: flex; gap: 2rem; }
-  .nav-links a { color: var(--mid); font-family: sans-serif; font-size: .9rem; letter-spacing: .05em; text-transform: uppercase; transition: color .2s; }
-  .nav-links a:hover { color: var(--white); }
-
-  /* SECTIONS */
-  section { padding: 5rem 3rem; }
-  .container { max-width: 960px; margin: 0 auto; }
-  .section-label {
-    font-family: sans-serif; font-size: .75rem; letter-spacing: .18em;
-    text-transform: uppercase; color: var(--teal); margin-bottom: 1rem;
-  }
-  h1,h2,h3 { line-height: 1.2; }
-  h1 { font-size: 2.8rem; color: var(--white); margin-bottom: 1.4rem; }
-  h2 { font-size: 2rem; color: var(--navy); margin-bottom: 1.2rem; }
-  h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: .6rem; }
-  p { line-height: 1.8; margin-bottom: 1rem; color: #3a4d5e; }
-
-  /* HERO */
-  #hero {
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #0e2840 100%);
-    padding: 7rem 3rem 6rem;
-    position: relative;
-    overflow: hidden;
-  }
-  #hero::before {
-    content: '';
-    position: absolute; top: -80px; right: -80px;
-    width: 420px; height: 420px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(26,127,142,.18) 0%, transparent 70%);
-  }
-  .hero-eyebrow {
-    font-family: sans-serif; font-size: .8rem; letter-spacing: .2em;
-    text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem;
-  }
-  .hero-sub {
-    font-size: 1.2rem; color: rgba(255,255,255,.72); max-width: 620px;
-    line-height: 1.8; margin-bottom: 2.4rem;
-  }
-  .hero-cta {
-    display: inline-block; background: var(--teal); color: var(--white);
-    padding: .85rem 2rem; font-family: sans-serif; font-size: .9rem;
-    letter-spacing: .06em; border-radius: 3px; transition: background .2s;
-  }
-  .hero-cta:hover { background: var(--teal-light); color: var(--white); }
-  .hero-cta-ghost {
-    display: inline-block; border: 1px solid rgba(255,255,255,.3); color: rgba(255,255,255,.8);
-    padding: .85rem 2rem; font-family: sans-serif; font-size: .9rem;
-    letter-spacing: .06em; border-radius: 3px; margin-left: 1rem; transition: all .2s;
-  }
-  .hero-cta-ghost:hover { border-color: var(--white); color: var(--white); }
-  .hero-credentials {
-    display: flex; gap: 2.5rem; margin-top: 3.5rem; flex-wrap: wrap;
-  }
-  .cred { text-align: center; }
-  .cred-val { font-size: 1.5rem; color: var(--white); font-weight: bold; font-family: sans-serif; }
-  .cred-label { font-family: sans-serif; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mid); margin-top: .2rem; }
-
-  /* THE PROBLEM */
-  #problem { background: var(--light); }
-  .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
-  .problem-quote {
-    font-size: 1.4rem; line-height: 1.7; color: var(--navy);
-    border-left: 3px solid var(--gold); padding-left: 1.5rem;
-    font-style: italic;
-  }
-
-  /* SERVICES */
-  #services { background: var(--white); }
-  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; }
-  .service-card {
-    border: 1px solid #dde4ec; border-radius: 4px; padding: 2rem;
-    transition: box-shadow .2s, border-color .2s;
-  }
-  .service-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,.08); border-color: var(--teal); }
-  .service-icon { font-size: 1.8rem; margin-bottom: 1rem; }
-  .service-tier {
-    font-family: sans-serif; font-size: .7rem; letter-spacing: .15em;
-    text-transform: uppercase; color: var(--gold); margin-bottom: .4rem;
-  }
-  .service-price {
-    font-family: sans-serif; font-size: .85rem; color: var(--mid-dark);
-    margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #eee;
-  }
-  .service-card ul { padding-left: 1.2rem; color: #3a4d5e; line-height: 1.9; font-size: .95rem; }
-
-  /* ABOUT */
-  #about { background: var(--navy); }
-  #about h2 { color: var(--white); }
-  #about p { color: rgba(255,255,255,.72); }
-  .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; }
-  .about-photo-placeholder {
-    background: var(--navy2); border: 1px solid rgba(255,255,255,.1);
-    border-radius: 4px; aspect-ratio: 3/4; display: flex; align-items: center;
-    justify-content: center; color: var(--mid); font-family: sans-serif; font-size: .8rem;
-    text-align: center; padding: 1rem;
-  }
-  .credential-list { list-style: none; margin-top: 1.5rem; }
-  .credential-list li {
-    padding: .6rem 0; border-bottom: 1px solid rgba(255,255,255,.08);
-    color: rgba(255,255,255,.65); font-family: sans-serif; font-size: .9rem;
-    display: flex; align-items: center; gap: .75rem;
-  }
-  .credential-list li span.dot { color: var(--gold); font-size: 1.2rem; }
-
-  /* CASE STUDIES */
-  #work { background: var(--light); }
-  .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
-  .case-card {
-    background: var(--white); border-radius: 4px; padding: 2rem;
-    border-left: 4px solid var(--teal);
-  }
-  .case-tag {
-    font-family: sans-serif; font-size: .7rem; letter-spacing: .12em;
-    text-transform: uppercase; color: var(--teal); margin-bottom: .75rem;
-  }
-  .case-result {
-    background: var(--light); border-radius: 3px; padding: .75rem 1rem;
-    margin-top: 1.2rem; font-family: sans-serif; font-size: .85rem; color: var(--navy);
-  }
-  .case-result strong { color: var(--teal); }
-
-  /* POVERTY FACT SHEET */
-  #impact {
-    background: linear-gradient(135deg, #0f2233 0%, #0a3040 100%);
-    color: var(--white);
-  }
-  #impact h2 { color: var(--white); }
-  #impact p { color: rgba(255,255,255,.72); }
-  .impact-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 4rem; align-items: center; }
-  .impact-stat-block { text-align: center; }
-  .impact-stat { font-size: 3rem; color: var(--gold); font-family: sans-serif; font-weight: bold; }
-  .impact-stat-label { font-family: sans-serif; font-size: .8rem; letter-spacing: .1em; color: var(--mid); text-transform: uppercase; margin-top: .3rem; }
-
-  /* CONTACT */
-  #contact { background: var(--white); }
-  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
-  .contact-form-note { font-family: sans-serif; font-size: .85rem; color: var(--mid-dark); margin-top: .5rem; }
-  .form-group { margin-bottom: 1.2rem; }
-  .form-group label { display: block; font-family: sans-serif; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--mid-dark); margin-bottom: .4rem; }
-  .form-group input, .form-group textarea, .form-group select {
-    width: 100%; padding: .75rem 1rem; border: 1px solid #dde4ec; border-radius: 3px;
-    font-family: Georgia, serif; font-size: .95rem; color: var(--text);
-    transition: border-color .2s;
-  }
-  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
-    outline: none; border-color: var(--teal);
-  }
-  .form-group textarea { height: 120px; resize: vertical; }
-  .btn-submit {
-    background: var(--teal); color: var(--white); border: none; padding: .85rem 2rem;
-    font-family: sans-serif; font-size: .9rem; letter-spacing: .06em; border-radius: 3px;
-    cursor: pointer; transition: background .2s;
-  }
-  .btn-submit:hover { background: var(--teal-light); }
-  .contact-info h3 { margin-top: 2rem; }
-  .contact-info p { font-size: .95rem; }
-
-  /* FOOTER */
-  footer {
-    background: var(--navy); padding: 2.5rem 3rem;
-    display: flex; justify-content: space-between; align-items: center;
-    font-family: sans-serif; font-size: .82rem; color: var(--mid);
-    flex-wrap: wrap; gap: 1rem;
-  }
-  footer a { color: var(--mid); }
-  footer a:hover { color: var(--white); }
-
-  /* DIVIDER */
-  .gold-rule { width: 48px; height: 3px; background: var(--gold); margin: 1.2rem 0 2rem; }
-
-  @media (max-width: 760px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { gap: 1rem; }
-    section { padding: 3.5rem 1.5rem; }
-    h1 { font-size: 2rem; }
-    .problem-grid, .about-grid, .services-grid, .case-grid, .contact-grid, .impact-grid { grid-template-columns: 1fr; gap: 2rem; }
-    .hero-credentials { gap: 1.5rem; }
-    footer { flex-direction: column; text-align: center; }
-  }
-</style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
 <link rel="canonical" href="https://www.gmbs-consulting.com">
 <meta name="description" content="Straight, PhD-level analytical advice built on federal research credentials. GMBS Consulting tells you what your data means and what to do about it — for organizations that can't afford to get it wrong.">
 <!-- Open Graph -->
@@ -299,7 +90,7 @@
     <a href="#contact">Contact</a>
   </div>
 </nav>
-<main role='main'>
+<main>
 <!-- HERO -->
 <section id="hero">
   <div class="container">
@@ -331,8 +122,8 @@
       </div>
       <div>
         <blockquote class="problem-quote">
-          <p id="problem-quote" >"The goal is not more data. The goal is better decisions. Those are not the same thing — and confusing them is expensive. Our job isn't to run your analytics for you. It's to tell you what they mean and what to do next."</p>
-          <footer style="margin-top:1.5rem; font-family:sans-serif; font-size:.85rem; color:var(--mid);">— <cite>Gregory M. Blumenthal, PhD</cite><br>Principal, GMBS Consulting</footer>
+          <p id="problem-quote">"The goal is not more data. The goal is better decisions. Those are not the same thing — and confusing them is expensive. Our job isn't to run your analytics for you. It's to tell you what they mean and what to do next."</p>
+          <div class="quote-attribution">— <cite>Gregory M. Blumenthal, PhD</cite><br>Principal, GMBS Consulting</div>
         </blockquote>
       </div>
     </div>
@@ -345,7 +136,7 @@
     <div class="section-label">How We Work</div>
     <h2>Three ways to get a straight answer.</h2>
     <div class="gold-rule"></div>
-    <p style="max-width:600px;">Every engagement ends the same way: a clear recommendation, delivered in writing, that your team implements. We advise; you and your staff execute — that division is by design, not a limitation. If we're not the right fit, we'll tell you that too, and point you toward someone who is.</p>
+    <p class="lead-narrow">Every engagement ends the same way: a clear recommendation, delivered in writing, that your team implements. We advise; you and your staff execute — that division is by design, not a limitation. If we're not the right fit, we'll tell you that too, and point you toward someone who is.</p>
     <div class="services-grid">
 
       <article class="service-card">
@@ -399,11 +190,10 @@
   <div class="container">
     <div class="about-grid">
       <div>
-        <img src="headshot.png" alt="Gregory M. Blumenthal, PhD — Principal, GMBS Consulting"
-             style="width:100%; border-radius:4px; display:block;">
+        <img class="about-photo" src="headshot.png" alt="Gregory M. Blumenthal, PhD — Principal, GMBS Consulting" loading="lazy">
       </div>
       <div>
-        <div class="section-label" style="color:var(--teal-light)">About</div>
+        <div class="section-label label-light">About</div>
         <h2>Scientific rigor.<br>Straight recommendations.</h2>
         <div class="gold-rule"></div>
         <p>Gregory M. Blumenthal, PhD is the Principal of GMBS Consulting, an advisory practice built on a simple premise: most organizations don't need someone to do the analytics for them — they need someone qualified to tell them, plainly, what to do about it. His career began not in boardrooms, but in laboratories — building predictive models of how toxic substances move through biological systems, for agencies that couldn't afford to be wrong.</p>
@@ -429,7 +219,7 @@
     <div class="section-label">Selected Work</div>
     <h2>Problems we've helped solve.</h2>
     <div class="gold-rule"></div>
-    <p style="max-width:600px; margin-bottom:0;">Details are anonymized to protect client confidentiality. These represent the kinds of engagements GMBS Consulting takes on.</p>
+    <p class="lead-narrow flush">Details are anonymized to protect client confidentiality. These represent the kinds of engagements GMBS Consulting takes on.</p>
     <div class="case-grid">
 
       <article class="case-card">
@@ -446,7 +236,7 @@
         <p>Co-authored an annual data resource that synthesizes census, economic, and demographic data to give policymakers, journalists, and community advocates a rigorous, accessible picture of poverty dynamics in Memphis and Shelby County.</p>
         <p>The project requires not just analytical precision but the ability to communicate complex socioeconomic relationships to audiences with widely varying technical backgrounds.</p>
         <div class="case-result"><strong>Outcome:</strong> Cited annually by local media, policy organizations, and grant-making foundations as a primary reference for regional poverty analysis.</div>
-        <a href="https://www.gmbs-consulting.com/mpfs/" target="_blank" rel="noopener" style="display:inline-block; margin-top:1rem; font-family:sans-serif; font-size:.85rem; color:var(--teal-light);">View the live dashboard →</a>
+        <a href="https://www.gmbs-consulting.com/mpfs/" class="text-link" target="_blank" rel="noopener">View the live dashboard →</a>
       </article>
 
       <article class="case-card">
@@ -474,15 +264,15 @@
   <div class="container">
     <div class="impact-grid">
       <div>
-        <div class="section-label" style="color:var(--teal-light)">Community Impact</div>
+        <div class="section-label label-light">Community Impact</div>
         <h2>Data in service of people, not just profit.</h2>
         <div class="gold-rule"></div>
         <p>The <em>Memphis Poverty Fact Sheet</em> is an annual publication co-authored by Dr. Blumenthal that uses rigorous demographic and economic analysis to document poverty dynamics in the Memphis metro area.</p>
         <p>It is used by policymakers, nonprofit organizations, journalists, and community advocates as a primary reference for understanding — and responding to — economic hardship in one of America's most economically challenged cities.</p>
         <p>This work reflects a core belief at GMBS Consulting: that the same analytical discipline that serves corporations and federal agencies can and should serve communities.</p>
-        <a href="https://www.gmbs-consulting.com/mpfs/" target="_blank" rel="noopener" style="display:inline-block; margin-top:.5rem; font-family:sans-serif; font-size:.85rem; color:var(--teal-light);">View the live Fact Sheet dashboard →</a>
+        <a href="https://www.gmbs-consulting.com/mpfs/" class="text-link tight" target="_blank" rel="noopener">View the live Fact Sheet dashboard →</a>
       </div>
-      <div style="display:flex; flex-direction:column; gap:2rem;">
+      <div class="impact-stats">
         <div class="impact-stat-block">
           <div class="impact-stat">Annual</div>
           <div class="impact-stat-label">Publication cycle</div>
@@ -511,7 +301,7 @@
         <p>Every engagement starts with a conversation. Tell us what you're working with and what you're trying to accomplish — and we'll tell you honestly whether we're the right fit.</p>
         <p class="contact-form-note">Typical response time: within one business day.</p>
 
-        <form action="https://formspree.io/f/xnjrgnyw" method="POST" style="margin-top:2rem">
+        <form class="contact-form" action="https://formspree.io/f/xnjrgnyw" method="POST">
           <div class="form-group">
             <label for="name">Your Name</label>
             <input type="text" id="name" name="name" placeholder="Jane Smith" required>
@@ -529,13 +319,13 @@
             <textarea id="message" name="message" placeholder="Briefly describe your data challenge or what kind of help you're looking for..."></textarea>
           </div>
           <!-- Honeypot spam filter -->
-          <input type="text" name="_gotcha" style="display:none">
+          <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit" class="btn-submit">Send Message</button>
         </form>
       </div>
       <div class="contact-info">
         <div class="section-label">Direct Contact</div>
-        <h3 style="margin-top:.5rem">Gregory M. Blumenthal, PhD</h3>
+        <h3 class="first">Gregory M. Blumenthal, PhD</h3>
         <p>Principal, GMBS Consulting<br>Memphis, Tennessee</p>
         <h3>Email</h3>
         <p><a href="mailto:greg@gmbs-consulting.com">greg@gmbs-consulting.com</a></p>
@@ -547,8 +337,8 @@
         <p><a href="https://github.com/GregMBS">github.com/GregMBS</a></p>
         <h3>Research Profile</h3>
         <p><a href="https://orcid.org/0009-0007-2130-2373">ORCID: 0009-0007-2130-2373</a></p>
-        <div style="margin-top:2rem; padding:1.5rem; background:var(--light); border-radius:4px; border-left:3px solid var(--gold)">
-          <p style="font-size:.9rem; margin:0"><strong>Not sure if we're the right fit?</strong><br>That's exactly what the first conversation is for. There's no obligation — and if someone else can serve you better, we'll say so.</p>
+        <div class="fit-note">
+          <p><strong>Not sure if we're the right fit?</strong><br>That's exactly what the first conversation is for. There's no obligation — and if someone else can serve you better, we'll say so.</p>
         </div>
       </div>
     </div>
@@ -558,7 +348,7 @@
 <!-- FOOTER -->
 <footer>
   <div>© 2026 GMBS Consulting · Gregory M. Blumenthal, PhD · Memphis, TN</div>
-  <div style="display:flex; gap:1.5rem">
+  <div class="footer-links">
     <a href="#services">Services</a>
     <a href="#about">About</a>
     <a href="#work">Work</a>
